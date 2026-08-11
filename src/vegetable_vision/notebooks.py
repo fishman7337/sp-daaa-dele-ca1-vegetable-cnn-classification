@@ -30,7 +30,6 @@ class NotebookSection:
 
 def slugify(value: str) -> str:
     """Turn a section title into a stable filename slug."""
-
     value = value.lower().replace("&", "and")
     value = re.sub(r"[^a-z0-9]+", "_", value)
     return value.strip("_") or "section"
@@ -38,7 +37,6 @@ def slugify(value: str) -> str:
 
 def normalize_title(value: str) -> str:
     """Correct common spelling mistakes in generated section metadata."""
-
     normalized = value
     for source, replacement in TITLE_REPLACEMENTS.items():
         normalized = normalized.replace(source, replacement)
@@ -47,13 +45,11 @@ def normalize_title(value: str) -> str:
 
 def load_notebook(path: str | Path) -> dict[str, Any]:
     """Load a notebook JSON document."""
-
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
 def strip_cell_outputs(cell: dict[str, Any]) -> dict[str, Any]:
     """Return a copy of a notebook cell without execution-only output fields."""
-
     stripped = copy.deepcopy(cell)
     if stripped.get("cell_type") == "code":
         stripped["outputs"] = []
@@ -63,7 +59,6 @@ def strip_cell_outputs(cell: dict[str, Any]) -> dict[str, Any]:
 
 def split_by_numbered_top_level_sections(notebook: dict[str, Any]) -> list[NotebookSection]:
     """Split cells at markdown headings such as ``# 4. Model Training``."""
-
     cells = notebook.get("cells", [])
     starts: list[tuple[int, int, str]] = []
     for index, cell in enumerate(cells):
@@ -127,7 +122,6 @@ def build_notebook(
     strip_outputs: bool = True,
 ) -> dict[str, Any]:
     """Create a notebook document from existing cells and source metadata."""
-
     output_cells = (
         [strip_cell_outputs(cell) for cell in cells] if strip_outputs else copy.deepcopy(cells)
     )

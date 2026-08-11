@@ -11,6 +11,11 @@ from vegetable_vision.training import save_json
 
 
 def parse_args() -> argparse.Namespace:
+    """Parse model-evaluation command-line options.
+
+    Returns:
+        Parsed command-line arguments.
+    """
     parser = argparse.ArgumentParser(description="Evaluate a trained Vegetable Vision model.")
     parser.add_argument("--model-path", type=Path, required=True)
     parser.add_argument("--data-dir", type=Path, default=None)
@@ -22,6 +27,7 @@ def parse_args() -> argparse.Namespace:
 
 
 def main() -> None:
+    """Load a trained model, evaluate it, and persist the metrics."""
     try:
         from tensorflow.keras.models import load_model
     except ImportError as exc:
