@@ -14,7 +14,6 @@ IMAGE_EXTENSIONS = (".jpg", ".jpeg", ".png", ".bmp", ".webp")
 
 def set_global_determinism(seed: int) -> None:
     """Set common random seeds without importing TensorFlow unless available."""
-
     random.seed(seed)
     try:
         import numpy as np
@@ -33,7 +32,6 @@ def set_global_determinism(seed: int) -> None:
 
 def discover_classes(split_dir: str | Path) -> list[str]:
     """Return sorted class directory names for a dataset split."""
-
     split_path = Path(split_dir)
     if not split_path.exists():
         raise FileNotFoundError(f"Dataset split not found: {split_path}")
@@ -46,7 +44,6 @@ def validate_dataset_layout(
     splits: Iterable[str] = DEFAULT_SPLITS,
 ) -> dict[str, list[str]]:
     """Validate the expected train/validation/test folder layout."""
-
     dataset_path = Path(dataset_dir)
     if not dataset_path.exists():
         raise FileNotFoundError(f"Dataset directory not found: {dataset_path}")
@@ -63,7 +60,6 @@ def validate_dataset_layout(
 
 def find_empty_class_dirs(dataset_dir: str | Path) -> list[Path]:
     """Find class folders that do not contain supported image files."""
-
     dataset_path = Path(dataset_dir)
     empty_dirs: list[Path] = []
     for split in DEFAULT_SPLITS:
@@ -83,7 +79,6 @@ def apply_folder_renames(
     dry_run: bool = True,
 ) -> list[tuple[Path, Path]]:
     """Rename class folders according to ``rename_map`` and return planned changes."""
-
     root_path = Path(root_dir)
     changes: list[tuple[Path, Path]] = []
     for old_name, new_name in rename_map.items():
@@ -106,7 +101,6 @@ def move_matching_files(
     dry_run: bool = True,
 ) -> list[tuple[Path, Path]]:
     """Move files whose stem matches known mislabeled examples."""
-
     source_path = Path(source_dir)
     target_path = Path(target_dir)
     stem_set = set(stems)
@@ -128,7 +122,6 @@ def move_matching_files(
 
 def build_image_generators(dataset_dir: str | Path, config: TrainingConfig):
     """Create Keras image generators for train, validation, and test splits."""
-
     try:
         from tensorflow.keras.preprocessing.image import ImageDataGenerator
     except ImportError as exc:

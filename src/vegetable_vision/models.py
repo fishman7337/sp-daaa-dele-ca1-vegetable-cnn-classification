@@ -59,7 +59,6 @@ def build_sequential_cnn(
     dropout: float = 0.35,
 ):
     """Build a compact sequential CNN baseline."""
-
     k = _keras()
     model = k["Sequential"](
         [
@@ -90,7 +89,6 @@ def build_functional_cnn(
     dropout: float = 0.35,
 ):
     """Build the functional CNN family used for the best-model comparison."""
-
     k = _keras()
     inputs = k["Input"](shape=input_shape)
     x = k["Conv2D"](32, (3, 3), padding="same", activation="relu")(inputs)
@@ -117,7 +115,6 @@ def build_residual_cnn(
     dropout: float = 0.35,
 ):
     """Build a small residual CNN variant."""
-
     k = _keras()
     inputs = k["Input"](shape=input_shape)
     x = k["Conv2D"](32, (3, 3), padding="same", activation="relu")(inputs)
@@ -148,7 +145,6 @@ def build_depthwise_separable_cnn(
     dropout: float = 0.35,
 ):
     """Build a depthwise separable CNN for efficient high-accuracy training."""
-
     k = _keras()
     inputs = k["Input"](shape=input_shape)
     x = inputs

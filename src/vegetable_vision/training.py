@@ -8,7 +8,6 @@ from pathlib import Path
 
 def make_callbacks(model_dir: str | Path, *, monitor: str = "val_accuracy"):
     """Create standard Keras callbacks for reproducible model training."""
-
     try:
         from tensorflow.keras.callbacks import EarlyStopping, ModelCheckpoint, ReduceLROnPlateau
     except ImportError as exc:
@@ -29,7 +28,6 @@ def make_callbacks(model_dir: str | Path, *, monitor: str = "val_accuracy"):
 
 def compute_class_weights(generator) -> dict[int, float]:
     """Compute balanced class weights for a Keras directory iterator."""
-
     try:
         import numpy as np
         from sklearn.utils.class_weight import compute_class_weight
@@ -46,7 +44,6 @@ def compute_class_weights(generator) -> dict[int, float]:
 
 def save_json(payload: dict, path: str | Path) -> None:
     """Write JSON with stable formatting."""
-
     output_path = Path(path)
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")

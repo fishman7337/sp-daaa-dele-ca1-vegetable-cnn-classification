@@ -19,6 +19,11 @@ from vegetable_vision.notebooks import (  # noqa: E402
 
 
 def parse_args() -> argparse.Namespace:
+    """Parse command-line options for splitting or checking the source notebook.
+
+    Returns:
+        Parsed command-line arguments.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, default=Path("notebooks/DELE_CA1_A.ipynb"))
     parser.add_argument("--output-dir", type=Path, default=Path("notebooks"))
@@ -30,6 +35,14 @@ def parse_args() -> argparse.Namespace:
 def expected_payload(
     args: argparse.Namespace,
 ) -> tuple[dict[str, object], dict[str, dict[str, object]]]:
+    """Build the expected compact and per-section notebook payloads.
+
+    Args:
+        args: Parsed source and output path options.
+
+    Returns:
+        A pair containing the compact notebook and section notebook mapping.
+    """
     source_path = args.source
     source_notebook = load_notebook(source_path)
     sections = split_by_numbered_top_level_sections(source_notebook)
@@ -63,11 +76,18 @@ def expected_payload(
 
 
 def write_json(path: Path, payload: dict[str, object]) -> None:
+    """Write a JSON payload with stable formatting.
+
+    Args:
+        path: Destination file path.
+        payload: JSON-compatible object to serialize.
+    """
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
 def main() -> None:
+    """Split the source notebook or verify committed outputs are current."""
     args = parse_args()
     source_path = args.source
     output_dir = args.output_dir

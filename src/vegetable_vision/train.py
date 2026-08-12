@@ -28,6 +28,11 @@ MODEL_BUILDERS = {
 
 
 def parse_args() -> argparse.Namespace:
+    """Parse model-training command-line options.
+
+    Returns:
+        Parsed command-line arguments.
+    """
     parser = argparse.ArgumentParser(description="Train a Vegetable Vision CNN model.")
     parser.add_argument("--data-dir", type=Path, default=None, help="Dataset root directory.")
     parser.add_argument("--model-dir", type=Path, default=None, help="Directory for saved models.")
@@ -44,6 +49,7 @@ def parse_args() -> argparse.Namespace:
 
 
 def main() -> None:
+    """Validate data, train the selected CNN, and persist its artifacts."""
     args = parse_args()
     paths = load_paths_from_env()
     dataset_dir = args.data_dir or paths.dataset_dir

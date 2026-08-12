@@ -4,6 +4,16 @@ An MLOps-ready convolutional neural network project for vegetable image classifi
 
 The original notebook is preserved at `notebooks/DELE_CA1_A.ipynb`. Source-preserving split notebooks are also generated under `notebooks/` to make review and maintenance easier.
 
+## Evidence and interpretation
+
+| Evidence-backed measure | Current repository evidence |
+| --- | --- |
+| Experimental design | **11 vegetable classes** across **4 resolution/augmentation regimes** at 23×23 and 101×101 pixels. |
+| Recorded runs | Several notebook runs reach about **88% validation accuracy**; a separately identified depthwise run reports about **94.2% test accuracy**. |
+| Reusable-code checks | **13 tests** pass on Python 3.11 and 3.12; broad-package coverage is **48%** and is not presented as comprehensive coverage. |
+
+The qualitative outcome is a controlled comparison of five CNN model families and preprocessing regimes. The 88% result is representative of several runs, not the best current score; raw data manifests do not support an “eight datasets” claim.
+
 ## Academic Context
 
 This project was completed under Singapore Polytechnic, School of Computing, Diploma in Applied AI & Analytics, for the module Deep Learning (ST1504), CA1 Part A. It was done by Goh Kun Ming, DAAA student, in AY25/26 Year 2 Semester 1. Lecturer: Gerald Chua Deng Xiang.

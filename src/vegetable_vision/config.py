@@ -56,13 +56,13 @@ class TrainingConfig:
 
     @property
     def input_shape(self) -> tuple[int, int, int]:
+        """Return the image tensor shape implied by the training options."""
         channels = 1 if self.color_mode == "grayscale" else 3
         return (self.image_size, self.image_size, channels)
 
 
 def load_paths_from_env(project_root: str | Path | None = None) -> ProjectPaths:
     """Load project paths from environment variables with repo-friendly defaults."""
-
     root = Path(project_root or os.getenv("PROJECT_ROOT", Path.cwd()))
     return ProjectPaths(
         root=root,
@@ -75,7 +75,6 @@ def load_paths_from_env(project_root: str | Path | None = None) -> ProjectPaths:
 
 def load_training_config_from_env() -> TrainingConfig:
     """Load training defaults from environment variables."""
-
     return TrainingConfig(
         image_size=int(os.getenv("IMAGE_SIZE", "101")),
         color_mode=os.getenv("COLOR_MODE", "grayscale"),
